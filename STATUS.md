@@ -5,6 +5,7 @@
 | T03 | Repo + environment | in progress | main | environment ready, smoke test passed (1180 rows in MongoDB) |
 | T08 | Mock producer + Q1 v1 | done | T08-q1-clean | 960 readings in Mongo and clean topic, 13 duplicates dropped |
 | T09 | Q2 v1 frost window | done | T09-q2-windows | 3 window queries: 2660 window docs, 1351 frost alerts; rerun gives same counts |
+| T19 | Q3 per-station state | done | T19-q3-state | 20 station_state docs; dry spell and sowing rules covered by 9 unit tests |
 
 ## Daily standups (newest first)
 ```
