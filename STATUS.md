@@ -1,0 +1,15 @@
+# STATUS — mawsim-streaming (Ansam Jamal)
+
+| Task | Title | State | Branch / PR | Notes |
+|---|---|---|---|---|
+| T03 | Repo + environment | in progress | main | environment ready, smoke test passed (1180 rows in MongoDB) |
+| T08 | Mock producer + Q1 v1 | not started | | |
+| T09 | Q2 v1 frost window | not started | | |
+
+## Daily standups (newest first)
+```
+[Ansam] 2026-12-15
+Done today: repo skeleton (config, contracts loader, Spark and Kafka/Mongo helpers)
+Next: Q1 clean and Q2 frost window end to end
+Blocked by: -
+```
