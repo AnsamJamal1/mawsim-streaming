@@ -61,7 +61,7 @@ def main(argv=None):
     raw = read_kafka(spark, in_topic, start, a.max_offsets)
     parsed = raw.select(F.from_json(F.col("value").cast("string"), sch.READING_SCHEMA).alias("m")).select("m.*")
 
-    state = {"saved": 0}
+    state = {"saved": 0, "busy": False}
 
     def sink(batch_df, batch_id):
         t0 = time.time()
@@ -70,6 +70,7 @@ def main(argv=None):
         if n_in == 0:
             batch_df.unpersist()
             return
+            state["busy"] = True
         malformed = batch_df.filter(F.col("event_id").isNull() | F.col("station_id").isNull()
                                     | F.to_timestamp("ts").isNull()).count()
         valid = (batch_df.filter(F.col("event_id").isNotNull() & F.col("station_id").isNotNull()
@@ -99,6 +100,7 @@ def main(argv=None):
         state["saved"] += 1
         if state["saved"] % a.save_every == 0:
             dedup.save(dedup_path)
+            state["busy"] = False
 
     q = (parsed.writeStream.foreachBatch(sink).queryName(component)
          .option("checkpointLocation", ckpt).trigger(processingTime=f"{a.trigger_seconds} seconds").start())
@@ -108,8 +110,11 @@ def main(argv=None):
     except KeyboardInterrupt:
         q.stop()
     finally:
-        dedup.save(dedup_path)
-        print("[Q1] dedup filter saved")
+        if not state["busy"]:
+            dedup.save(dedup_path)
+            print("[Q1] dedup filter saved")
+        else:
+            print("[Q1] stopped inside a batch: filter not saved (the batch will be re-run)")
         spark.stop()
 
 
