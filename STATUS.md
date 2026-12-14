@@ -7,6 +7,7 @@
 | T09 | Q2 v1 frost window | done | T09-q2-windows | 3 window queries: 2660 window docs, 1351 frost alerts; rerun gives same counts |
 | T19 | Q3 per-station state | done | T19-q3-state | 20 station_state docs; dry spell and sowing rules covered by 9 unit tests |
 | T20 | Indexes and metrics | done | T20-indexes | 11 indexes (idempotent); metrics.py listener from T08 |
+| T28 | Q5 forecast alerts | done | T28-q5-forecast | 7 unit tests; tested with a hand-made 48h forecast: forecast_frost lead_h 21, forecast_severe_frost lead_h 22 |
 
 ## Daily standups (newest first)
 ```
