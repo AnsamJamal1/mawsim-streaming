@@ -10,6 +10,7 @@
 | T28 | Q5 forecast alerts | done | T28-q5-forecast | 7 unit tests; tested with a hand-made 48h forecast: forecast_frost lead_h 21, forecast_severe_frost lead_h 22 |
 | T27 | Q4 governorates | done | T27-q4-governorates | 9 governorate-day docs; HLL counts and CMS top-10 merged in one doc (mawsim_pds, same top-10 as the exact count on the mock data) |
 | T17 | Q1 final (Bloom dedup) | done | T17-bloom-test | Q1 uses mawsim_pds.BloomFilter (4M items, p=0.01, k=7); 10k-reading test: 0 duplicates pass, 0 unique lost; filter saved every 20 batches and on shutdown |
+| T29 | Checkpoint and restart test | done | T29-restart-test | Q1+Q2 killed with SIGTERM at 1469 of 4800 readings and restarted with the same checkpoints: 0 missing, 0 duplicate documents, 10500 windows and 5601 alerts equal to the uninterrupted baseline (experiments/results/restart_test.txt) |
 
 ## Daily standups (newest first)
 ```
