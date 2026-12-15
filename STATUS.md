@@ -16,7 +16,7 @@
 
 ## Daily standups (newest first)
 ```
-[Ansam] 2026-12-15
+[Ansam] 
 Done today: repo skeleton (config, contracts loader, Spark and Kafka/Mongo helpers)
 Next: Q1 clean and Q2 frost window end to end
 Blocked by: -

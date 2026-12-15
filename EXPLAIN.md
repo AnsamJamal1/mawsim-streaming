@@ -61,6 +61,22 @@ readings (+97 injected duplicates), killed with SIGTERM at 1,469 readings and re
 The kill happened between micro-batches. A hard kill inside a batch can re-send that batch to Kafka (at-least-once); MongoDB
 stays correct because of the upserts.
 
+**Real-data check** (`scripts/run_real_check.sh`, output in `experiments/results/real_data_check.txt`): the main repo's replay
+producer, the real stations file and the NASA POWER sample for 16-19 Jan 2022 (969 stations x 96 h = 93,024 readings, sent in 31 s
+at 3,000 msg/s) through Q1 and Q2 into the database `mawsim_real`.
+
+| metric | result |
+|---|---|
+| readings in MongoDB / stations | 93,024 / 969 |
+| malformed rows / readings without a station | 0 / 0 |
+| `frost12h` windows | 103,683 (969 x 107) |
+| `rain24h` windows | 115,311 (969 x 119) |
+| `heat1d` windows | 4,845 (969 x 5 local days) |
+| alerts: `frost` / `severe_frost` / `heavy_rain` | 16,902 / 7,223 / 11,946 |
+
+Every station has exactly the expected number of windows. The alert counts are counts of windows: the same event shows up in
+consecutive sliding windows, and POWER has only a few grid cells, so many stations share the same weather.
+
 **Not measured yet:** late-data experiment (watermark 1 h vs 6 h) and throughput at 1,000 / 5,000 / 20,000 events/s.
 
 ## 5. Likely exam questions

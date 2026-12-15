@@ -1,5 +1,4 @@
 # Instructions for AI coding assistants in this repository
-<!-- Copy this file into your repo as BOTH `AGENTS.md` and `CLAUDE.md`. Fill in the three lines below. -->
 
 **Repo:** `mawsim-streaming`
 **Human owner:** `Ansam Jamal, 12323312`. You work **for this person only**.
